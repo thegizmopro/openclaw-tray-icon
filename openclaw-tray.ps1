@@ -227,7 +227,8 @@ function Update-TrayStatus {
 
 $timer          = New-Object System.Windows.Forms.Timer
 $timer.Interval = $POLL_INTERVAL
-$timer.add_Tick({ Update-TrayStatus })
+# An unhandled error in the tick used to kill the tray silently (died during the 2026-11-08 outage).
+$timer.add_Tick({ try { Update-TrayStatus } catch {} })
 $timer.Start()
 
 Update-TrayStatus   # immediate first check
